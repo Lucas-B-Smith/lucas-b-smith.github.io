@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISON 3D | Admin Dashboard</title>
+    <meta name="description" content="Admin dashboard for ISON 3D website content and submissions." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav-wrap">
+      <div class="shell">
+        <nav>
+          <a class="brand" href="index.html">
+            <img src="logo.png" alt="ISON 3D logo" />
+            <strong>ISON 3D</strong>
+          </a>
+          <button
+            class="hamburger"
+            id="menuToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mainMenu"
+            type="button"
+          >
+            Menu
+          </button>
+          <div class="menu" id="mainMenu">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="ordering.html">Online Ordering</a>
+            <a href="chat.html">Chat</a>
+            <a class="active" href="admin.html">Admin</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="page-head admin-head">
+        <span class="eyebrow">Admin Control</span>
+        <h1>Admin Dashboard</h1>
+        <p class="sub">Manage products, dynamic order questions, and customer activity from one place.</p>
+        <div class="cta-row">
+          <button id="adminRefreshBtn" class="btn btn-secondary" type="button">Refresh Data</button>
+          <button id="adminExportBtn" class="btn btn-secondary" type="button">Export JSON</button>
+          <button id="adminImportBtn" class="btn btn-secondary" type="button">Import JSON</button>
+          <input id="adminImportFile" type="file" accept=".json,application/json" hidden />
+          <button id="adminResetBtn" class="btn btn-secondary" type="button">Reset to Defaults</button>
+          <button id="adminLogoutBtn" class="btn btn-secondary" type="button">Logout</button>
+        </div>
+        <p id="adminStatus" class="status"></p>
+      </section>
+
+      <section class="admin-kpis">
+        <article class="kpi">
+          <strong id="adminKpiProducts">0</strong>
+          <p>Products</p>
+        </article>
+        <article class="kpi">
+          <strong id="adminKpiFields">0</strong>
+          <p>Order Questions</p>
+        </article>
+        <article class="kpi">
+          <strong id="adminKpiOrders">0</strong>
+          <p>Order Submissions</p>
+        </article>
+        <article class="kpi">
+          <strong id="adminKpiRequests">0</strong>
+          <p>Special Requests</p>
+        </article>
+        <article class="kpi">
+          <strong id="adminKpiChat">0</strong>
+          <p>Group Chat Messages</p>
+        </article>
+      </section>
+
+      <section class="admin-tabs">
+        <button class="admin-tab active" type="button" data-tab="home">Home Page</button>
+        <button class="admin-tab" type="button" data-tab="products">Products</button>
+        <button class="admin-tab" type="button" data-tab="questions">Order Questions</button>
+        <button class="admin-tab" type="button" data-tab="inbox">Submissions Inbox</button>
+      </section>
+
+      <section class="panel admin-tab-panel" data-panel="home">
+        <h2>Home Page Content Editor</h2>
+        <p>Edit the homepage text here and save.</p>
+        <form id="adminHomeForm" class="form-grid">
+          <div>
+            <label for="adminHomeEyebrow">Eyebrow</label>
+            <input id="adminHomeEyebrow" type="text" />
+          </div>
+          <div>
+            <label for="adminHomeHeadingPrefix">Heading Prefix</label>
+            <input id="adminHomeHeadingPrefix" type="text" />
+          </div>
+          <div>
+            <label for="adminHomeHeadingAccent">Heading Accent</label>
+            <input id="adminHomeHeadingAccent" type="text" />
+          </div>
+          <div>
+            <label for="adminHomePrimaryCta">Primary Button</label>
+            <input id="adminHomePrimaryCta" type="text" />
+          </div>
+          <div>
+            <label for="adminHomeSecondaryCta">Secondary Button</label>
+            <input id="adminHomeSecondaryCta" type="text" />
+          </div>
+          <div class="full">
+            <label for="adminHomeSubtext">Subtext</label>
+            <textarea id="adminHomeSubtext" rows="3"></textarea>
+          </div>
+          <div>
+            <label for="adminHomeFeature1Title">Feature 1 Title</label>
+            <input id="adminHomeFeature1Title" type="text" />
+          </div>
+          <div>
+            <label for="adminHomeFeature1Text">Feature 1 Text</label>
+            <input id="adminHomeFeature1Text" type="text" />
+          </div>
+          <div>
+            <label for="adminHomeFeature2Title">Feature 2 Title</label>
+            <input id="adminHomeFeature2Title" type="text" />
+          </div>
+          <div>
+            <label for="adminHomeFeature2Text">Feature 2 Text</label>
+            <input id="adminHomeFeature2Text" type="text" />
+          </div>
+          <div>
+            <label for="adminHomeFeature3Title">Feature 3 Title</label>
+            <input id="adminHomeFeature3Title" type="text" />
+          </div>
+          <div>
+            <label for="adminHomeFeature3Text">Feature 3 Text</label>
+            <input id="adminHomeFeature3Text" type="text" />
+          </div>
+        </form>
+        <div class="admin-actions">
+          <button id="adminSaveHomeContent" class="btn btn-primary" type="button">Save Home Content</button>
+          <button id="adminResetHomeContent" class="btn btn-secondary" type="button">Reset Home Content</button>
+        </div>
+      </section>
+
+      <section class="panel admin-tab-panel admin-hidden" data-panel="products">
+        <h2>Products Editor</h2>
+        <p>Edit all product table and picture wheel data here.</p>
+        <div id="adminProductsList" class="admin-list"></div>
+        <div class="admin-actions">
+          <button id="adminAddProduct" class="btn btn-secondary" type="button">Add Product</button>
+          <button id="adminSaveProducts" class="btn btn-primary" type="button">Save Products</button>
+        </div>
+      </section>
+
+      <section class="panel admin-tab-panel admin-hidden" data-panel="questions">
+        <h2>Online Ordering Questions</h2>
+        <p>Change order tab questions/fields. This controls the ordering form.</p>
+        <div id="adminOrderFieldsList" class="admin-list"></div>
+        <div class="admin-actions">
+          <button id="adminAddField" class="btn btn-secondary" type="button">Add Question</button>
+          <button id="adminSaveFields" class="btn btn-primary" type="button">Save Questions</button>
+        </div>
+      </section>
+
+      <section class="admin-tab-panel admin-hidden" data-panel="inbox">
+        <div class="table-controls">
+          <div class="control">
+            <label for="adminOrderSearch">Search Order Submissions</label>
+            <input id="adminOrderSearch" type="text" placeholder="Filter by any order field value" />
+          </div>
+          <div class="control">
+            <label for="adminRequestSearch">Search Special Requests</label>
+            <input id="adminRequestSearch" type="text" placeholder="Filter by name, contact, or message" />
+          </div>
+          <div class="control">
+            <label for="adminChatSearch">Search Group Chat</label>
+            <input id="adminChatSearch" type="text" placeholder="Filter by name or message" />
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-2 admin-tab-panel admin-hidden" data-panel="inbox">
+        <article class="panel">
+          <h2>Order Submissions</h2>
+          <div id="adminOrdersQueue" class="queue-list"></div>
+          <button id="adminClearOrders" class="btn btn-secondary" type="button">Clear Orders</button>
+        </article>
+
+        <article class="panel">
+          <h2>Special Requests</h2>
+          <div id="adminRequestsQueue" class="queue-list"></div>
+          <button id="adminClearRequests" class="btn btn-secondary" type="button">Clear Requests</button>
+        </article>
+      </section>
+
+      <section class="panel admin-tab-panel admin-hidden" data-panel="inbox">
+        <h2>Group Chat Messages</h2>
+        <div id="adminGroupChatQueue" class="queue-list"></div>
+        <button id="adminClearChat" class="btn btn-secondary" type="button">Clear Group Chat</button>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-grid">
+        <small>&copy; 2026 ISON 3D. All rights reserved.</small>
+        <div class="footer-links">
+          <a href="legal.html#privacy">Privacy Policy</a>
+          <a href="legal.html#terms">Terms</a>
+          <a href="legal.html#cookies">Cookie Policy</a>
+          <a href="legal.html#shipping">Shipping</a>
+          <a href="legal.html#returns">Returns</a>
+          <a href="legal.html#faq">FAQ</a>
+          <a href="legal.html#contact">Contact</a>
+          <a href="legal.html#accessibility">Accessibility</a>
+        </div>
+        <a class="footer-admin" href="admin-login.html">Admin Login</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

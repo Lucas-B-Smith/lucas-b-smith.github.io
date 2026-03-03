@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISON 3D | Products</title>
+    <meta
+      name="description"
+      content="Browse ISON 3D products with pricing, ratings, sizes, extra info, and product image wheel."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav-wrap">
+      <div class="shell">
+        <nav>
+          <a class="brand" href="index.html">
+            <img src="logo.png" alt="ISON 3D logo" />
+            <strong>ISON 3D</strong>
+          </a>
+          <button
+            class="hamburger"
+            id="menuToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mainMenu"
+            type="button"
+          >
+            Menu
+          </button>
+          <div class="menu" id="mainMenu">
+            <a href="index.html">Home</a>
+            <a class="active" href="products.html">Products</a>
+            <a href="ordering.html">Online Ordering</a>
+            <a href="chat.html">Chat</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="page-head">
+        <span class="eyebrow">Catalog + Image Wheel</span>
+        <h1>Products</h1>
+        <p class="sub">
+          Table is admin-ready for later edits: name, price, rating, size, and extra info.
+        </p>
+      </section>
+
+      <section class="grid-2">
+        <article class="panel">
+          <h2>Picture Wheel</h2>
+          <p>Uses real image files now. Admin can replace image paths later.</p>
+          <div class="carousel">
+            <div id="carouselTrack"></div>
+            <button class="arrow prev" id="prevSlide" type="button" aria-label="Previous slide">
+              &#10094;
+            </button>
+            <button class="arrow next" id="nextSlide" type="button" aria-label="Next slide">
+              &#10095;
+            </button>
+          </div>
+          <div class="dots" id="carouselDots"></div>
+          <p class="tiny-note">If a product image is missing, the logo fallback displays.</p>
+        </article>
+
+        <aside class="panel kpis">
+          <h2>Live Metrics</h2>
+          <div class="kpi"><strong id="kpiCount">0</strong><p>Products Listed</p></div>
+          <div class="kpi"><strong id="kpiAvg">0.00</strong><p>Average Rating</p></div>
+          <div class="kpi"><strong id="kpiPrice">$0.00</strong><p>Average Price</p></div>
+          <p>Metrics update with filter/sort in real-time.</p>
+        </aside>
+      </section>
+
+      <section class="panel">
+        <h2>Product Table</h2>
+
+        <div class="table-controls">
+          <div class="control">
+            <label for="productFilter">Search</label>
+            <input id="productFilter" type="text" placeholder="Filter by name, size, or extra info" />
+          </div>
+          <div class="control">
+            <label for="sortBy">Sort By</label>
+            <select id="sortBy">
+              <option value="name">Name (A-Z)</option>
+              <option value="price-asc">Price (Low to High)</option>
+              <option value="price-desc">Price (High to Low)</option>
+              <option value="rating-desc">Rating (High to Low)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Rating</th>
+                <th>Size</th>
+                <th>Extra Info</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-grid">
+        <small>&copy; 2026 ISON 3D. All rights reserved.</small>
+        <div class="footer-links">
+          <a href="legal.html#privacy">Privacy Policy</a>
+          <a href="legal.html#terms">Terms</a>
+          <a href="legal.html#cookies">Cookie Policy</a>
+          <a href="legal.html#shipping">Shipping</a>
+          <a href="legal.html#returns">Returns</a>
+          <a href="legal.html#faq">FAQ</a>
+          <a href="legal.html#contact">Contact</a>
+          <a href="legal.html#accessibility">Accessibility</a>
+        </div>
+        <a class="footer-admin" href="admin-login.html">Admin Login</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

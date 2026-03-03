@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISON 3D | Online Ordering</title>
+    <meta
+      name="description"
+      content="Submit online orders for ISON 3D: name, product, quantity, size, and extra info."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav-wrap">
+      <div class="shell">
+        <nav>
+          <a class="brand" href="index.html">
+            <img src="logo.png" alt="ISON 3D logo" />
+            <strong>ISON 3D</strong>
+          </a>
+          <button
+            class="hamburger"
+            id="menuToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mainMenu"
+            type="button"
+          >
+            Menu
+          </button>
+          <div class="menu" id="mainMenu">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a class="active" href="ordering.html">Online Ordering</a>
+            <a href="chat.html">Chat</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="page-head">
+        <span class="eyebrow">Online Ordering</span>
+        <h1>Place an Order</h1>
+        <p class="sub">
+          Current flow: name, product, quantity, and size. Admin can change these questions later.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Order Form</h2>
+        <form id="orderForm" class="form-grid">
+          <div id="orderFields" class="form-grid full"></div>
+          <div class="full">
+            <button class="btn btn-primary" type="submit">Submit Order</button>
+          </div>
+        </form>
+        <p class="status" id="orderStatus"></p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-grid">
+        <small>&copy; 2026 ISON 3D. All rights reserved.</small>
+        <div class="footer-links">
+          <a href="legal.html#privacy">Privacy Policy</a>
+          <a href="legal.html#terms">Terms</a>
+          <a href="legal.html#cookies">Cookie Policy</a>
+          <a href="legal.html#shipping">Shipping</a>
+          <a href="legal.html#returns">Returns</a>
+          <a href="legal.html#faq">FAQ</a>
+          <a href="legal.html#contact">Contact</a>
+          <a href="legal.html#accessibility">Accessibility</a>
+        </div>
+        <a class="footer-admin" href="admin-login.html">Admin Login</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

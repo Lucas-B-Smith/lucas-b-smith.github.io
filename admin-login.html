@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISON 3D | Admin Login</title>
+    <meta name="description" content="ISON 3D admin login portal." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav-wrap">
+      <div class="shell">
+        <nav>
+          <a class="brand" href="index.html">
+            <img src="logo.png" alt="ISON 3D logo" />
+            <strong>ISON 3D</strong>
+          </a>
+          <button
+            class="hamburger"
+            id="menuToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mainMenu"
+            type="button"
+          >
+            Menu
+          </button>
+          <div class="menu" id="mainMenu">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="ordering.html">Online Ordering</a>
+            <a href="chat.html">Chat</a>
+            <a class="active" href="admin-login.html">Admin Login</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="page-head">
+        <span class="eyebrow">Admin Portal</span>
+        <h1>Admin Login</h1>
+        <p class="sub">Sign in to manage products, ordering questions, and incoming requests.</p>
+      </section>
+
+      <section class="panel admin-login-panel">
+        <h2>Secure Access</h2>
+        <form id="adminLoginForm" class="form-grid">
+          <div>
+            <label for="adminUser">Username</label>
+            <input id="adminUser" type="text" required />
+          </div>
+          <div>
+            <label for="adminPass">Password</label>
+            <input id="adminPass" type="password" required />
+          </div>
+          <div class="full">
+            <button class="btn btn-primary" type="submit">Login to Admin</button>
+          </div>
+        </form>
+        <p id="adminLoginStatus" class="status"></p>
+        <p class="tiny-note">Default demo login: username <strong>admin</strong>, password <strong>ison3d123</strong>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-grid">
+        <small>&copy; 2026 ISON 3D. All rights reserved.</small>
+        <div class="footer-links">
+          <a href="legal.html#privacy">Privacy Policy</a>
+          <a href="legal.html#terms">Terms</a>
+          <a href="legal.html#cookies">Cookie Policy</a>
+          <a href="legal.html#shipping">Shipping</a>
+          <a href="legal.html#returns">Returns</a>
+          <a href="legal.html#faq">FAQ</a>
+          <a href="legal.html#contact">Contact</a>
+          <a href="legal.html#accessibility">Accessibility</a>
+        </div>
+        <a class="footer-admin" href="admin-login.html">Admin Login</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
